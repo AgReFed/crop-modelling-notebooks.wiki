@@ -1,8 +1,12 @@
-# About Us
- 
+Welcome to the AgReFed AgModelling Workshop wiki!
+
 _Presented by University of Southern Queensland and the Agricultural Research Federation (AgReFed)_
 
-Welcome to the AgReFed AgModelling Workshop wiki!
+# About Us
+ 
+
+
+
 
 AgReFed platform allows Agricultural researchers 
 
