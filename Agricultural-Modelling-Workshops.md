@@ -15,11 +15,11 @@ players by providing a data sharing platform enabling the use of FAIR data to in
 of knowledge, accelerate innovation and improve decision making.
 
 AgReFed pursues this mission by:
-* Bringing together
-* Providing a governance
-* Providing the infrastrucuture
-* Enabling increasing FAIR data from research organisations
-* Incorporating and enabling access 
+* Bringing together and aligning independent organisations to make strategic and technical decisions about data sharing
+* Providing a governance and data stewardship framework for collective decision making
+* Providing the infrastructure, tools, and resources for Data Providers Communities to develop the capacity to make agricultural data FAIR 
+* Enabling increasingly FAIR data from research organisations to be available for use by the broader agricultural research community 
+* Incorporating and enabling access to complementary data important to agricultural research
 
 
 AgReFed platform allows Agricultural researchers 
