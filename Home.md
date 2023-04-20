@@ -1,4 +1,16 @@
-Welcome to the drought-status-notebooks wiki!
+**Agricultural Modelling Workshops**
+
+_Presented by University of Southern Queensland and the Agricultural Research Federation (AgReFed)_
+
+Welcome to the AgReFed AgModelling Workshop wiki!
+
+AgReFed platform allows Agricultural researchers 
+
+Join the virtual AgReFed Python environment by clicking the button below and signing in with AAF:
+
+[AgReFed Python Environment](https://jupyterhub.rc.nectar.org.au/hub/login?next=%2Fhub%2F)
+
+`import netCDF4`
 
 # Optimising sowing date
 
