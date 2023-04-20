@@ -1,23 +1,16 @@
 _Presented by University of Southern Queensland and the Agricultural Research Federation (AgReFed)_
 
+# Introduction
 If you are familiar with Python this workshop is straightforward for you. However, you can also learn Python through this workshop. 
 
-
-
-
-
-
-
-
-
-
-
-
-AgReFed platform allows Agricultural researchers 
-
-Join the virtual AgReFed Python environment by clicking the button below and signing in with AAF:
+**Join the virtual AgReFed Python environment by clicking the button below and signing in with AAF:**
 
 [AgReFed Python Environment](https://jupyterhub.rc.nectar.org.au/hub/login?next=%2Fhub%2F)
+
+# Setting up Python environment
+
+
+
 
 `import netCDF4`
 
