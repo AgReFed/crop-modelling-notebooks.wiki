@@ -9,7 +9,17 @@ _Presented by University of Southern Queensland and the Agricultural Research Fe
 the profitability and sustainability of Australian agriculture, through the creation of a unifying federation
 for the sharing of agricultural data amongst like-minded Data Provider Communities. 
 
+AgReFed is committed to pursuing a shared mission to unlock the potential of agricultural data from 
+Australian research organisations, government, agricultural producers and other agricultural industry
+players by providing a data sharing platform enabling the use of FAIR data to increase the application
+of knowledge, accelerate innovation and improve decision making.
 
+AgReFed pursues this mission by:
+* Bringing together
+* Providing a governance
+* Providing the infrastrucuture
+* Enabling increasing FAIR data from research organisations
+* Incorporating and enabling access 
 
 
 AgReFed platform allows Agricultural researchers 
