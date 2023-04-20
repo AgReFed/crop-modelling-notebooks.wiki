@@ -1,6 +1,8 @@
-Welcome to the AgReFed AgModelling Workshop wiki!
-
 _Presented by University of Southern Queensland and the Agricultural Research Federation (AgReFed)_
+
+If you are familiar with Python this workshop is straightforward for you. However, you can also learn Python through this workshop. 
+
+
 
 
 
