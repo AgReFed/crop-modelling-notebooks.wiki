@@ -3,7 +3,9 @@ Welcome to the AgReFed AgModelling Workshop wiki!
 _Presented by University of Southern Queensland and the Agricultural Research Federation (AgReFed)_
 
 # About Us
- 
+[AgReFed](https://www.agrefed.org.au/) is a cooperative of Data Provider Communities with a shared vision to enable [Findable, Accessible, Interoperable and Reusable (FAIR)](https://www.agrefed.org.au/FAIRdata) agricultural data to accelerate innovation and increase
+the profitability and sustainability of Australian agriculture, through the creation of a unifying federation
+for the sharing of agricultural data amongst like-minded Data Provider Communities. 
 
 
 
