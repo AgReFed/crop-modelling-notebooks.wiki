@@ -1,4 +1,4 @@
-**Presented by University of Southern Queensland and the Agricultural Research Federation (AgReFed)**
+**Presented by University of Southern Queensland (UniSQ) and the Agricultural Research Federation (AgReFed)**
 
 # Introduction
 If you are familiar with Python this workshop is straightforward for you. However, you can also learn Python through this workshop. 
