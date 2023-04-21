@@ -58,7 +58,7 @@ You can learn the convenience of object oriented Python and Jupyter Lab via:
 ## Getting started
 Loading modules and packages
 
-```
+```python
 import geopandas as gpd
 import matplotlib
 import matplotlib.pyplot as plt
@@ -76,3 +76,43 @@ from mpl_toolkits.basemap import Basemap
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 import mapclassify as mc  
 ```
+## Formulating the application
+Loading required data other than wheat yield data
+```python
+stations = r'stations.csv'                                                # Data regarding information for studied sites
+# Loading the data
+dfS = pd.read_csv(stations, sep = r'\s*,\s*', engine = 'python')
+dfS
+```
+Using _geopandas_ to convert _long_ and _lat_ to points
+```python
+dfG = gpd.GeoDataFrame(dfS, geometry = gpd.points_from_xy(
+dfS.Longitude, dfS.Latitude))
+dfG
+```
+Loading shapefile for Australia states
+```python
+states_path = 'STE_2021_AUST_GDA2020.shp'                                 # Shapefile for Australia states
+state_feature = ShapelyFeature(Reader(states_path).geometries(),          # Get the state features for later mapping
+                               crs=ccrs.PlateCarree(), 
+                               edgecolor = 'black')
+shapefile = gpd.read_file(states_path)
+shapefile
+```
+Mapping the studied sites
+```python
+fig, ax = plt.subplots(1,1, subplot_kw=dict(projection=ccrs.PlateCarree()))
+ax.set_xlim([112.5, 154])
+ax.set_ylim([-39, -22])
+ax.coastlines(color='black', linewidth=1, resolution='50m')
+ax.set_title('Studied sites across the Australian wheatbelt')
+ax.set_axis_off()
+ax.add_feature(state_feature, 
+                     facecolor="floralwhite", 
+                     zorder=1)
+dfG.plot(ax = ax, color = 'b', markersize=80, zorder=2)
+fig.set_size_inches(12,8)
+```
+The map of studied sites should appear:
+
+![NB1_Sites](https://user-images.githubusercontent.com/47757097/233567888-f82e6603-d1dc-43c6-84ec-110ccadc5cad.JPG)
