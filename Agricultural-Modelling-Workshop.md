@@ -116,3 +116,11 @@ fig.set_size_inches(12,8)
 The map of studied sites should appear:
 
 ![NB1_Sites](https://user-images.githubusercontent.com/47757097/233567888-f82e6603-d1dc-43c6-84ec-110ccadc5cad.JPG)
+
+## Wheat yield database
+Loading the wheat yield database with frost and heat impacts
+```python
+frost_yield = r'fiFrostImpactYearly_n.csv'
+dfY = pd.read_csv(frost_yield, index_col = 'sites')
+dfY
+```
