@@ -29,9 +29,8 @@ You should now be in a "Jupyter Lab" interface. Select the _Notebook>Python3(ipy
 
 ![JuputerLab](https://user-images.githubusercontent.com/47757097/233523940-c6fb2c03-9277-4667-a49b-cb0bb49ce6e3.JPG)
 
+You are now ready to try the Ag Modelling notebooks!
 
-
-`import netCDF4`
 
 # Optimising sowing date
 
