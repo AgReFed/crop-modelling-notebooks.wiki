@@ -9,7 +9,8 @@ If you are familiar with Python this workshop is straightforward for you. Howeve
 
 # Setting up Python environment
 
-
+## Jupyter Hub
+We will be using an online "Jupyter Hub" python environment for the workshop. This environment contains all the required libraries and packages pre-configured to run the developed "notebooks" or your own notebooks on-demand with a "Jupyter Lab" ide. 
 
 
 `import netCDF4`
