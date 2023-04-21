@@ -1,4 +1,4 @@
-_Presented by University of Southern Queensland and the Agricultural Research Federation (AgReFed)_
+**Presented by University of Southern Queensland and the Agricultural Research Federation (AgReFed)**
 
 # Introduction
 If you are familiar with Python this workshop is straightforward for you. However, you can also learn Python through this workshop. 
@@ -11,6 +11,24 @@ If you are familiar with Python this workshop is straightforward for you. Howeve
 
 ## Jupyter Hub
 We will be using an online "Jupyter Hub" python environment for the workshop. This environment contains all the required libraries and packages pre-configured to run the developed "notebooks" or your own notebooks on-demand with a "Jupyter Lab" ide. 
+
+### Instructions
+Navigate your browser to https://jupyterhub.rc.nectar.org.au/ 
+
+Click the _Sign in with AAF_ button.  
+
+![NectarJupyterService](https://user-images.githubusercontent.com/47757097/233511966-44684650-9ead-40b8-8f86-57ddcc7dc6f7.JPG)
+
+Go through your institutional sign-in process then you can see the server options.
+
+![ServerOptions](https://user-images.githubusercontent.com/47757097/233513251-6152f68b-16b8-45c6-9481-91db04081a72.JPG)
+
+Select the _AgReFed Python environment_ option and then click _START_. The environment has all required packages to run the developed Ag Modelling notebooks. 
+
+You should now be in a "Jupyter Lab" interface. Select the _Notebook>Python3(ipykernel)_ to get started!
+
+![JuputerLab](https://user-images.githubusercontent.com/47757097/233523940-c6fb2c03-9277-4667-a49b-cb0bb49ce6e3.JPG)
+
 
 
 `import netCDF4`
