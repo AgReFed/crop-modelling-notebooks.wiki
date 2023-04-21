@@ -54,4 +54,25 @@ You can learn the convenience of object oriented Python and Jupyter Lab via:
 * Using _geopandas_ to build static maps
 * Plotting with _matplotlib_
 * Building interactive map with _folium_
-   
+
+## Getting started
+Loading modules and packages
+
+```
+import geopandas as gpd
+import matplotlib
+import matplotlib.pyplot as plt
+import pandas as pd
+import cartopy.crs as ccrs
+import cartopy.feature as cfeature
+from cartopy.feature import ShapelyFeature
+from cartopy.io.shapereader import Reader
+import numpy as np
+import netCDF4
+from netCDF4 import num2date, date2num, date2index  # To deal with time variables
+from scipy import signal
+import math
+from mpl_toolkits.basemap import Basemap
+from mpl_toolkits.axes_grid1 import make_axes_locatable
+import mapclassify as mc  
+```
