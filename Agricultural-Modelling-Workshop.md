@@ -125,3 +125,33 @@ dfY = pd.read_csv(frost_yield, index_col = 'sites')
 dfY
 ```
 ## Working with wheat yield data at a site
+Extracting wheat yield data for a site (Carnamah)
+```python
+dfY_Carnamah = dfY.loc[dfS.loc[55, "Weather Station"], :]
+dfY_Carnamah
+```
+
+Extracting wheat yield data for the current genotype at that site
+```python
+dfY0_Carnamah = dfY_Carnamah[dfY_Carnamah['post_head'] == '0']
+dfY0_Carnamah
+```
+Extracting wheat yield data with no extra nitrogen added
+```python
+dfY0_n0_Carnamah = dfY0_Carnamah[dfY0_Carnamah['nitrogen'] == 0]
+dfY0_n0_Carnamah
+```
+Showing wheat yields for one sowing date
+```python
+dfY0_n0_Carnamah[dfY0_n0_Carnamah['sowing_date'] == 91]
+```
+
+## Choosing sowing date that achieve the best long-term average yield and/or profit
+```python
+fig, ax = plt.subplots(1,1)
+dfY0_n0_Carnamah.boxplot(ax = ax, column='yield', by='sowing_date', rot=45, fontsize = 13, patch_artist = True, grid = False) 
+ax.set_title('Wheat yield variability', fontsize=14)
+ax.set_xlabel('Sowing date', fontsize=14)
+ax.set_ylabel('Wheat yield (kg/ha)', fontsize=14)
+fig.set_size_inches(25, 10)
+```
