@@ -34,7 +34,7 @@ You are now ready to try the Ag Modelling notebooks!
 
 # Notebook 1: Optimising sowing date
 
-* **Compatibility:** We use matplotlib.pyplot.subplots with cartopy projection for mapping. The attribute ".set_extent" doesn't work here so we use the attributes ".set_xlim" and ".set_ylim" instead.
+* **Compatibility:** We use _matplotlib.pyplot.subplots_ with cartopy projection for mapping. The attribute _.set_extent_ doesn't work here so we use the attributes _.set_xlim_ and _.set_ylim_ instead.
 * **Products used:** GRDC + CSIRO + UniSQ + UQ's calibrated wheat yield simulation database with frost and heat impacts ([An-Vo et al. 2018, Ecological Economics](https://www.sciencedirect.com/science/article/pii/S0921800916314203)). This dataset is stored in the file "fiFrostImpactYearly_n.csv". We also need information of the studied sites being stored in "station.csv" as well as the shape file for Australia state boundaries "STE_2021_AUST_GDA2020.shp" and "STE_2021_AUST_GDA2020.shx".  
 
 ## Background
@@ -274,3 +274,24 @@ my_map.save('planting_map.html')
 ```
 
 # Notebook 2: Sowing by seasonal climate forecast 
+* **Compatibility:** We use _matplotlib.pyplot.subplots_ with cartopy projection for mapping. The attribute _.set_extent_ doesn't work here so we use the attributes _.set_xlim_ and _.set_ylim_ instead. The conventional series indexing i.e. _series[i:j]_ might not work properly here and in future versions of pandas or numpy, we thus use _series.iloc[i:j]_ instead.
+* **Products used:** GRDC + CSIRO + UniSQ + UQ's calibrated wheat yield simulation database with frost and heat impacts ([An-Vo et al. 2018, Ecological Economics](https://www.sciencedirect.com/science/article/pii/S0921800916314203)). We also used the ENSO phases forecasting system including uncertainty parameterisation developed in [An-Vo et al. (2019), European Journal of Agronomy](https://www.sciencedirect.com/science/article/pii/S1161030118301990).  
+
+## Background
+
+
+
+Parameterisation for the seasonal forecasting systems  of seasonal precipitation tercile is given by
+
+|Forecast\Outcome  | Wet  | Normal  | Dry  |
+|----   |-----   |----    |----- |           
+|Wet    | $q_1$  | $1-q_1 \over 2$ | $1-q_1 \over 2$ |   
+|Normal | $1-q_2 \over 2$    | $q_2$  | $1-q_2 \over 2$|
+|Dry    | $1-q_3 \over 2$    | $1-q_3 \over 2$  | $q_3$ |      
+
+
+## Description
+We can learn:
+* How to use API to access a datasource (e.g. SILO) by its url.
+* How to use masks to identify different climatic conditions.
+* How to use bracket loop for grouping a list of text objects in yticklabels.
