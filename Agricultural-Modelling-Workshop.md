@@ -146,7 +146,8 @@ Showing wheat yields for one sowing date
 dfY0_n0_Carnamah[dfY0_n0_Carnamah['sowing_date'] == 91]
 ```
 
-## Choosing sowing date that achieve the best long-term average yield and/or profit
+## Choosing sowing date that achieve the best long-term average yield
+Using _boxplot_ to plot yield distributions for each sowing date across the current sowing window  
 ```python
 fig, ax = plt.subplots(1,1)
 dfY0_n0_Carnamah.boxplot(ax = ax, column='yield', by='sowing_date', rot=45, fontsize = 13, patch_artist = True, grid = False) 
@@ -154,4 +155,120 @@ ax.set_title('Wheat yield variability', fontsize=14)
 ax.set_xlabel('Sowing date', fontsize=14)
 ax.set_ylabel('Wheat yield (kg/ha)', fontsize=14)
 fig.set_size_inches(25, 10)
+```
+![boxplot](https://user-images.githubusercontent.com/47757097/233788775-9555b985-a661-474a-8de1-5bc95c2fea65.JPG)
+
+Creating a series of sowing days 
+```python
+sd = pd.date_range('2011-04-01', periods= 91, freq='D')
+sd = pd.Series(sd, index = np.arange(91,182,1))
+sd = sd.dt.strftime('%m-%d')                     # Keeping just days and months
+```
+
+Estimating average wheat yields for each sowing date at all sites
+```python
+dfYe_sites = pd.DataFrame({})
+dfYe_sites["SowingDate"] = sd
+# Iterate over the sites
+OptSow = []                                                       # Optimal sowing dates for all sites
+MaxY = []                                                         # Maximum yield at each site
+for index, row in dfS.iterrows():
+    dfY_site = dfY.loc[dfS.loc[index, "Weather Station"], :]      # Extract wheat yield dataframe at a site
+    dfY0_site = dfY_site[dfY_site["post_head"] == '0']            # For current genotype
+    dfY0_n0_site = dfY0_site[dfY0_site["nitrogen"] == 0]          # No added nitrogen
+    mYs = []
+    for i in np.arange(91,182,1):
+        mY = dfY0_n0_site[dfY0_n0_site['sowing_date'] == i]['yield'].mean()/1000
+        mYs.append(mY)
+    # Convert a list object to a pandas series
+    mYs = pd.Series(mYs, index = np.arange(91,182,1))
+    OptSow.append(sd[mYs.idxmax()])
+    MaxY.append(mYs.max())
+    dfYe_sites[dfS.Sites[index]] = mYs
+dfYe_sites
+```
+Plotting the sowing date achieving the best long-term average yield
+```python
+fig, axs = plt.subplots(4, 1)
+fig.set_size_inches(25, 40)
+
+# At Emerald (QLD Central)
+axs[0].plot(sd, dfYe_sites["Emerald"], linewidth=2)
+axs[0].plot(sd[dfYe_sites["Emerald"].idxmax()], dfYe_sites["Emerald"].max(), 'o', c = 'r', markersize=20)     # Marking the optimal sowing date, 
+axs[0].tick_params(axis = 'x', labelrotation = 45, labelsize = 13)
+axs[0].tick_params(axis = 'y', labelsize = 13)
+axs[0].set_ylabel('Expected wheat yield (t/ha)', fontsize=14)
+axs[0].set_xlabel('Sowing date', fontsize=13)
+axs[0].set_title("Emerald (QLD Central)", fontsize=14)
+print('The optimal sowing date at Emerald is:', sd[dfYe_sites["Emerald"].idxmax()])
+print()
+
+# At Dookie (NSW Vic Slopes)
+axs[1].plot(sd, dfYe_sites["Dookie"], linewidth=2)
+axs[1].plot(sd[dfYe_sites["Dookie"].idxmax()], dfYe_sites["Dookie"].max(), 'o', c = 'r', markersize=20)     # Marking the optimal sowing date, 
+axs[1].tick_params(axis = 'x', labelrotation = 45, labelsize = 13)
+axs[1].tick_params(axis = 'y', labelsize = 13)
+axs[1].set_ylabel('Expected wheat yield (t/ha)', fontsize=14)
+axs[1].set_xlabel('Sowing date', fontsize=13)
+axs[1].set_title("Dookie (NSW Vic Slopes)", fontsize=14)
+print('The optimal sowing date at Dookie is:', sd[dfYe_sites["Dookie"].idxmax()])
+print()
+
+# At Roseworthy (SA Midnorth-Lower Yorke Eyre)
+axs[2].plot(sd, dfYe_sites["Roseworthy"], linewidth=2)
+axs[2].plot(sd[dfYe_sites["Roseworthy"].idxmax()], dfYe_sites["Roseworthy"].max(), 'o', c = 'r', markersize=20)     # Marking the optimal sowing date, 
+axs[2].tick_params(axis = 'x', labelrotation = 45, labelsize = 13)
+axs[2].tick_params(axis = 'y', labelsize = 13)
+axs[2].set_ylabel('Expected wheat yield (t/ha)', fontsize=14)
+axs[2].set_xlabel('Sowing date', fontsize=13)
+axs[2].set_title("Roseworthy (SA Midnorth-Lower Yorke Eyre)", fontsize=14)
+print('The optimal sowing date at Roseworthy is:', sd[dfYe_sites["Roseworthy"].idxmax()])
+print()
+
+# At Carnamah (WA Northern)
+axs[3].plot(sd, dfYe_sites["Carnamah"], linewidth=2)
+axs[3].plot(sd[dfYe_sites["Carnamah"].idxmax()], dfYe_sites["Carnamah"].max(), 'o', c = 'r', markersize=20)     # Marking the optimal sowing date, 
+axs[3].tick_params(axis = 'x', labelrotation = 45, labelsize = 13)
+axs[3].tick_params(axis = 'y', labelsize = 13)
+axs[3].set_ylabel('Expected wheat yield (t/ha)', fontsize=14)
+axs[3].set_xlabel('Sowing date', fontsize=13)
+axs[3].set_title("Carnamah (WA Northern)", fontsize=14)
+#axs[0].set_xlim(sd[91], sd[181])
+print('The optimal sowing date at Carnamah is:', sd[dfYe_sites["Carnamah"].idxmax()])
+print()
+```
+
+## Interactive map
+Adding the optimal sowing date and maximum yield at each site to the _GeoDataframe_
+```python
+OptSow = pd.Series(OptSow)
+MaxY = pd.Series(MaxY)
+dfG["OptimalSow"] = OptSow
+dfG["MaxYield"] = MaxY
+dfG
+```  
+Creating a map pin point to Australia
+```python
+import folium
+my_map = folium.Map(
+    location = [-30.98, 135.92],
+    zoom_start = 4.5
+)
+```
+Creating interactive markers for all studied sites
+```python
+for _, site in dfG.iterrows():
+    folium.Marker(
+        location=[site['Latitude'], site['Longitude']],
+        popup=site['MaxYield'],
+        tooltip=site['OptimalSow']
+    ).add_to(my_map)
+
+my_map
+```
+![sowingmap](https://user-images.githubusercontent.com/47757097/233790055-4700ccd6-35b1-48a9-8dd4-893fe47699cb.JPG)
+
+Saving the map in html file to put in the web
+```python
+my_map.save('planting_map.html')
 ```
