@@ -272,3 +272,5 @@ Saving the map in html file to put in the web
 ```python
 my_map.save('planting_map.html')
 ```
+
+# Notebook 2: Wheat sowing by seasonal climate forecast 
