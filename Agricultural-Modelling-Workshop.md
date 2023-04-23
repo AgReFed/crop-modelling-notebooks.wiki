@@ -278,7 +278,7 @@ my_map.save('planting_map.html')
 * **Products used:** GRDC + CSIRO + UniSQ + UQ's calibrated wheat yield simulation database with frost and heat impacts ([An-Vo et al. 2018, Ecological Economics](https://www.sciencedirect.com/science/article/pii/S0921800916314203)). We also used the ENSO phases forecasting system including uncertainty parameterisation developed in [An-Vo et al. (2019), European Journal of Agronomy](https://www.sciencedirect.com/science/article/pii/S1161030118301990).  
 
 ## Background
-
+As mentioned in notebook 1, 
 
 
 Parameterisation for the seasonal forecasting systems  of seasonal precipitation tercile is given by
