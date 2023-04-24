@@ -40,7 +40,7 @@ You are now ready to try the Ag Modelling notebooks!
 ## Background
 Wheat is the main winter crop sown along the coast or close to the coast from the East to the West of Australia (wheatbelt).
 While growers' sowing rules vary among the wheatbelt depending on rainfall, soil water and local conditions, agricultural researchers
-might want to know a better sowing window (and best sowing date) that can achieve long-term optimal profit (gross margin) for different
+might want to know a better sowing window (and best sowing date) that can achieve long-term optimal wheat yield for different
 growing sites. We demonstrate this application through a concept in Figure 1. 
    
 ![OptSow](https://user-images.githubusercontent.com/47757097/233527284-59c3d457-cef8-4fb0-a987-2753619c3d98.JPG)
@@ -275,10 +275,13 @@ my_map.save('planting_map.html')
 
 # Notebook 2: Sowing by seasonal climate forecast 
 * **Compatibility:** We use _matplotlib.pyplot.subplots_ with cartopy projection for mapping. The attribute _.set_extent_ doesn't work here so we use the attributes _.set_xlim_ and _.set_ylim_ instead. The conventional series indexing i.e. _series[i:j]_ might not work properly here and in future versions of pandas or numpy, we thus use _series.iloc[i:j]_ instead.
-* **Products used:** GRDC + CSIRO + UniSQ + UQ's calibrated wheat yield simulation database with frost and heat impacts ([An-Vo et al. 2018, Ecological Economics](https://www.sciencedirect.com/science/article/pii/S0921800916314203)). We also used the ENSO phases forecasting system including uncertainty parameterisation developed in [An-Vo et al. (2019), European Journal of Agronomy](https://www.sciencedirect.com/science/article/pii/S1161030118301990).  
+* **Products used:** GRDC + CSIRO + UniSQ + UQ's calibrated wheat yield simulation database with frost and heat impacts ([An-Vo _et al._ 2018, Ecological Economics](https://www.sciencedirect.com/science/article/pii/S0921800916314203)). We also used the ENSO phases forecasting system including uncertainty parameterisation developed in [An-Vo _et al._ (2019), European Journal of Agronomy](https://www.sciencedirect.com/science/article/pii/S1161030118301990).  
 
 ## Background
-As mentioned in notebook 1, 
+While farmers' sowing opportunities of winter wheat depend on rainfall at sowing period, soil moisture and local conditions, crop development after sowing also depends on the un-foreseen seasonal climate condition. There is thus a potential benefit of using skilful seasonal climate forecasting for supporting sowing decision across the Australian wheatbelt. However, seasonal climate forecasts are always imperfect involving associated uncertainty, posing challenges for communication, use, and uptake on farm. Innovative parameterisation schemes were developed in [An-Vo _et al._ (2019)](https://www.sciencedirect.com/science/article/pii/S1161030118301990) and [An-Vo _et al._ (2021)](https://www.sciencedirect.com/science/article/pii/S2405880721000224). 
+
+   
+Agricultural researchers might want to know the sowing date of winter wheat that achieves the best profit (gross margin) We are developing an application 
 
 
 Parameterisation for the seasonal forecasting systems  of seasonal precipitation tercile is given by
