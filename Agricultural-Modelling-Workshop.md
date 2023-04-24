@@ -928,3 +928,67 @@ GMR3 = 39*dfFCR3s - vcR3 - 30.67*dfIrR3s/100 - 600*dfNR3s/1000 - 7.2*dfFCR3s
 vcR4 = 1787                                                               # Variable cost (AUD ha^-1)
 GMR4 = 39*dfFCR4s - vcR4 - 30.67*dfIrR4s/100 - 600*dfNR4s/1000 - 7.2*dfFCR4s
 ```
+Using boxplots to visualise gross margins in irrigation schedules
+```python
+fig, ax = plt.subplots(5,1)
+fig.set_size_inches(7, 28)
+# Plant crop
+GMP.boxplot(ax = ax[0], rot=45, fontsize = 11, patch_artist = True, grid = False) 
+#dfFCPs.boxplot(ax = ax, rot=45, fontsize = 13, grid = False) 
+ax[0].set_title('Plant crop', fontsize=12)
+ax[0].set_ylabel('Gross margin (AUD/ha)', fontsize=12)
+ax[0].set_ylim(-2000,4000)
+# Ratoon 1
+GMR1.boxplot(ax = ax[1], rot=45, fontsize = 11, patch_artist = True, grid = False) 
+ax[1].set_title('Ratoon 1 crop', fontsize=12)
+ax[1].set_ylabel('Gross margin (AUD/ha)', fontsize=12)
+ax[1].set_ylim(-2000,4000)
+# Ratoon 2
+GMR2.boxplot(ax = ax[2], rot=45, fontsize = 11, patch_artist = True, grid = False) 
+ax[2].set_title('Ratoon 2 crop', fontsize=12)
+ax[2].set_ylabel('Gross margin (AUD/ha)', fontsize=12)
+ax[2].set_ylim(-2000,4000)
+# Ratoon 3
+GMR3.boxplot(ax = ax[3], rot=45, fontsize = 11, patch_artist = True, grid = False) 
+ax[3].set_title('Ratoon 3 crop', fontsize=12)
+ax[3].set_ylabel('Gross margin (AUD/ha)', fontsize=12)
+ax[3].set_ylim(-2000,4000)
+# Ratoon 4
+GMR4.boxplot(ax = ax[4], rot=45, fontsize = 11, patch_artist = True, grid = False) 
+ax[4].set_title('Ratoon 4 crop', fontsize=12)
+ax[4].set_xlabel('Irrigation schedule', fontsize=12)
+ax[4].set_ylabel('Gross margin (AUD/ha)', fontsize=12)
+ax[4].set_ylim(-2000,4000)
+fig.subplots_adjust(hspace=0.28)
+```
+Analysing expected gross margin
+```python
+fig, ax = plt.subplots(1,1)
+fig.set_size_inches(8, 8)
+# Plant crop
+ax.plot(GMP.mean(), c = 'b', linewidth=1.5)
+ax.plot(GMP.mean().idxmax(), GMP.mean().max(), 'o', c = 'b', markersize=11)     # Marking the optimal schedule 
+# Ratoon 1
+ax.plot(GMR1.mean(), c = 'r', linewidth=1.5)
+ax.plot(GMR1.mean().idxmax(), GMR1.mean().max(), 'o', c = 'r', markersize=11)     # Marking the optimal schedule 
+# Ratoon 2
+ax.plot(GMR2.mean(), c = 'g', linewidth=1.5)
+ax.plot(GMR2.mean().idxmax(), GMR2.mean().max(), 'o', c = 'g', markersize=11)     # Marking the optimal schedule 
+# Ratoon 3
+ax.plot(GMR3.mean(), c = 'c', linewidth=1.5)
+ax.plot(GMR3.mean().idxmax(), GMR3.mean().max(), 'o', c = 'c', markersize=11)     # Marking the optimal schedule 
+# Ratoon 4
+ax.plot(GMR4.mean(), c = 'y', linewidth=1.5)
+ax.plot(GMR4.mean().idxmax(), GMR4.mean().max(), 'o', c = 'y', markersize=11)     # Marking the optimal schedule 
+#
+ax.legend(['Plant crop', 'Plant crop: optimal',
+           'Ratoon 1 crop', 'Ratoon 1 crop: optimal', 
+           'Ratoon 2 crop', 'Ratoon 2 crop: optimal',
+           'Ratoon 3 crop', 'Ratoon 3 crop: optimal',
+           'Ratoon 4 crop', 'Ratoon 4 crop: optimal'], fontsize=11)
+ax.set_ylabel('Expected gross margin (AUD/ha)', fontsize=12)
+ax.tick_params(axis = 'x', labelrotation = 45, labelsize = 11)
+ax.tick_params(axis = 'y', labelsize = 11)
+ax.grid(True)
+```
+![ExpectedGM](https://user-images.githubusercontent.com/47757097/234026252-aa9a4be8-ec00-4550-81cc-8e6edd593ad1.JPG)
