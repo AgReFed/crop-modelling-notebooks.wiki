@@ -696,4 +696,25 @@ datafile = io.StringIO(data.decode())       # Instantiate the file-like object
 dfC = pd.read_csv(datafile)
 dfC
 ```
-
+Creating a new dataframe combining the climate data and sugarcane simulation data and set years as the dataframe index
+```python
+Year = [datetime.strptime(dfI5['Date'][i],'%d/%m/%Y').year for i, _ in dfI5.iterrows()]      # Create a list for years
+dfI = pd.DataFrame({})
+dfI['Year'] = Year
+dfI['Rain'] = dfC.daily_rain
+dfI['Irrigation'] = dfI5.irrigation
+dfI['Fertiliser'] = dfI5.fertiliser
+dfI['CCS'] = dfI5.ccs
+dfI['Canefw'] = dfI5.canefw
+dfI = dfI.set_index('Year')
+dfI
+```
+Defining a function converting a number to a string in a specific format
+```python
+def num2str(a):
+    b = a - int(a)
+    if b > 0:
+        return str(int(a))+'_'+str(int(b*10))
+    else:
+        return str(a)
+```
