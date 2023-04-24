@@ -410,3 +410,12 @@ datafile = io.StringIO(data.decode())       # Instantiate the file-like object
 dfC = pd.read_csv(datafile)
 dfC
 ```
+Creating a dataframe for daily rainfall at the site indexing by years
+```python
+Year = [datetime.strptime(dfC['YYYY-MM-DD'][i],'%Y-%m-%d').year for i, _ in dfC.iterrows()]      # Create a list for years
+dfR = pd.DataFrame({})
+dfR['Year'] = Year
+dfR['Rain'] = dfC.daily_rain
+dfR = dfR.set_index('Year')
+dfR
+```
