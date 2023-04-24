@@ -876,3 +876,55 @@ for a in [5, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5, 40, 42.
     dfCR3s[num2str(a)+'mm'] = CR3s
     dfCR4s[num2str(a)+'mm'] = CR4s
 ```
+## Fresh cane yield analysis
+Using boxplots to visualise fresh cane yields according to irrigation schedules
+```python
+fig, ax = plt.subplots(5,1)
+fig.set_size_inches(7, 28)
+# Plant crop
+dfFCPs.boxplot(ax = ax[0], rot=45, fontsize = 11, patch_artist = True, grid = False) 
+ax[0].set_title('Plant crop', fontsize=12)
+ax[0].set_ylabel('Fresh cane yield (t/ha)', fontsize=12)
+ax[0].set_ylim(0,220)
+# Ratoon 1
+dfFCR1s.boxplot(ax = ax[1], rot=45, fontsize = 11, patch_artist = True, grid = False) 
+ax[1].set_title('Ratoon 1 crop', fontsize=12)
+ax[1].set_ylabel('Fresh cane yield (t/ha)', fontsize=12)
+ax[1].set_ylim(0,220)
+# Ratoon 2
+dfFCR2s.boxplot(ax = ax[2], rot=45, fontsize = 11, patch_artist = True, grid = False) 
+ax[2].set_title('Ratoon 2 crop', fontsize=12)
+ax[2].set_ylabel('Fresh cane yield (t/ha)', fontsize=12)
+ax[2].set_ylim(0,220)
+# Ratoon 3
+dfFCR3s.boxplot(ax = ax[3], rot=45, fontsize = 11, patch_artist = True, grid = False) 
+ax[3].set_title('Ratoon 3 crop', fontsize=12)
+ax[3].set_ylabel('Fresh cane yield (t/ha)', fontsize=12)
+ax[3].set_ylim(0,220)
+# Ratoon 4
+dfFCR4s.boxplot(ax = ax[4], rot=45, fontsize = 11, patch_artist = True, grid = False) 
+ax[4].set_title('Ratoon 4 crop', fontsize=12)
+ax[4].set_xlabel('Irrigation schedule', fontsize=12)
+ax[4].set_ylabel('Fresh cane yield (t/ha)', fontsize=12)
+ax[4].set_ylim(0,220)
+fig.subplots_adjust(hspace=0.28)
+```
+## Gross margin analysis
+Calculating gross margins
+```python
+# Plant crop
+vcP = 2347                                                                # Variable cost (AUD ha^-1) without irrigation and fertiliser costs (see An-Vo et al.2019)
+GMP = 39*dfFCPs - vcP - 30.67*dfIrPs/100 - 600*dfNPs/1000 - 7.2*dfFCPs    # Fresh cane price AUD 39/t, water price 30.67/ML, urea price AUD 600/t, harvesting cost AUD 7.2/t
+# Ratoon 1
+vcR1 = 1787                                                               # Variable cost (AUD ha^-1)
+GMR1 = 39*dfFCR1s - vcR1 - 30.67*dfIrR1s/100 - 600*dfNR1s/1000 - 7.2*dfFCR1s
+# Ratoon 2
+vcR2 = 1787                                                               # Variable cost (AUD ha^-1)
+GMR2 = 39*dfFCR2s - vcR2 - 30.67*dfIrR2s/100 - 600*dfNR2s/1000 - 7.2*dfFCR2s
+# Ratoon 3
+vcR3 = 1787                                                               # Variable cost (AUD ha^-1)
+GMR3 = 39*dfFCR3s - vcR3 - 30.67*dfIrR3s/100 - 600*dfNR3s/1000 - 7.2*dfFCR3s
+# Ratoon 4
+vcR4 = 1787                                                               # Variable cost (AUD ha^-1)
+GMR4 = 39*dfFCR4s - vcR4 - 30.67*dfIrR4s/100 - 600*dfNR4s/1000 - 7.2*dfFCR4s
+```
