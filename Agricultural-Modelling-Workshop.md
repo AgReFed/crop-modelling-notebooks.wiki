@@ -306,9 +306,7 @@ Loading modules and packages
 import geopandas as gpd
 import matplotlib
 import matplotlib.pyplot as plt
-#import plotly.express as px
 import pandas as pd
-#import json
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 from cartopy.feature import ShapelyFeature
