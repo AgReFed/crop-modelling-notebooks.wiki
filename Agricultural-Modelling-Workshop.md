@@ -419,3 +419,15 @@ dfR['Rain'] = dfC.daily_rain
 dfR = dfR.set_index('Year')
 dfR
 ```
+Constructing a seasonal rainfall dataframe based on each sowing date from 1957 to 2013
+```python
+SR = pd.DataFrame({})
+for i in np.arange(1957, 2014, 1):
+    Rain = dfR.loc[i,:]
+    seasonal_Rain = []
+    for j in np.arange(90, 181, 1):
+        seasonal_R = Rain.iloc[j:j+150,0].sum()                           # Seasonal rainfall estimated from the sowing date to 150 days after sowing
+        seasonal_Rain.append(seasonal_R)
+    SR[i] = seasonal_Rain
+SR
+```
