@@ -718,3 +718,161 @@ def num2str(a):
     else:
         return str(a)
 ```
+
+```python
+# Initiate the dataframes
+dfRaPs = pd.DataFrame({})                                          # Dataframe for total rainfall of plant crops in all irrigation schedules
+dfRaR1s = pd.DataFrame({})                                         # Dataframe for total rainfall of ratoon 1 crops in all irrigation schedules
+dfRaR2s = pd.DataFrame({})                                         # Dataframe for total rainfall of ratoon 2 crops in all irrigation schedules
+dfRaR3s = pd.DataFrame({})                                         # Dataframe for total rainfall of ratoon 3 crops in all irrigation schedules
+dfRaR4s = pd.DataFrame({})                                         # Dataframe for total rainfall of ratoon 4 crops in all irrigation schedules
+#
+dfNPs = pd.DataFrame({})                                           # Dataframe for total fertiliser of plant crops in all irrigation schedules
+dfNR1s = pd.DataFrame({})                                          # Dataframe for total fertiliser of ratoon 1 crops in all irrigation schedules
+dfNR2s = pd.DataFrame({})                                          # Dataframe for total fertiliser of ratoon 2 crops in all irrigation schedules
+dfNR3s = pd.DataFrame({})                                          # Dataframe for total fertiliser of ratoon 3 crops in all irrigation schedules
+dfNR4s = pd.DataFrame({})                                          # Dataframe for total fertiliser of ratoon 4 crops in all irrigation schedules
+#
+dfIrPs = pd.DataFrame({})                                          # Dataframe for total irrigation of plant crops in all irrigation schedules
+dfIrR1s = pd.DataFrame({})                                         # Dataframe for total irrigation of ratoon 1 crops in all irrigation schedules
+dfIrR2s = pd.DataFrame({})                                         # Dataframe for total irrigation of ratoon 2 crops in all irrigation schedules
+dfIrR3s = pd.DataFrame({})                                         # Dataframe for total irrigation of ratoon 3 crops in all irrigation schedules
+dfIrR4s = pd.DataFrame({})                                         # Dataframe for total irrigation of ratoon 4 crops in all irrigation schedules
+#
+dfFCPs = pd.DataFrame({})                                          # Dataframe for total fresh cane yield of plant crops in all irrigation schedules
+dfFCR1s = pd.DataFrame({})                                         # Dataframe for total fresh cane yield of ratoon 1 crops in all irrigation schedules
+dfFCR2s = pd.DataFrame({})                                         # Dataframe for total fresh cane yield of ratoon 2 crops in all irrigation schedules
+dfFCR3s = pd.DataFrame({})                                         # Dataframe for total fresh cane yield of ratoon 3 crops in all irrigation schedules
+dfFCR4s = pd.DataFrame({})                                         # Dataframe for total fresh cane yield of ratoon 4 crops in all irrigation schedules
+#
+dfCPs = pd.DataFrame({})                                           # Dataframe for CCS at harvest of plant crops in all irrigation schedules
+dfCR1s = pd.DataFrame({})                                          # Dataframe for CCS at harvest of ratoon 1 crops in all irrigation schedules
+dfCR2s = pd.DataFrame({})                                          # Dataframe for CCS at harvest of ratoon 2 crops in all irrigation schedules
+dfCR3s = pd.DataFrame({})                                          # Dataframe for CCS at harvest of ratoon 3 crops in all irrigation schedules
+dfCR4s = pd.DataFrame({})                                          # Dataframe for CCS at harvest of ratoon 4 crops in all irrigation schedules
+# Looping among all irrigation schedules (amounts)
+for a in [5, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5, 40, 42.5, 45, 47.5, 50, 55, 60, 65, 70, 75, 80]: 
+    Ia = r'Sugar'+num2str(a)+'mm_n1.csv'                                                         # Forming the filename
+    dfIa = pd.read_csv(Ia)
+    # Create a new dataframe combining the climate data and sugarcane simulation data and set the years as the dataframe index 
+    Year = [datetime.strptime(dfIa['Date'][i],'%d/%m/%Y').year for i, _ in dfIa.iterrows()]      # Create a list for years
+    dfI = pd.DataFrame({})
+    dfI['Year'] = Year
+    dfI['Rain'] = dfC.daily_rain
+    dfI['Irrigation'] = dfIa.irrigation
+    dfI['Fertiliser'] = dfIa.fertiliser
+    dfI['CCS'] = dfIa.ccs
+    dfI['Canefw'] = dfIa.canefw
+    dfI = dfI.set_index('Year')
+    #
+    RaPs = []; RaR1s = []; RaR2s = []; RaR3s = []; RaR4s = []                           # Total rainfall lists in plant crop and the 4 ratoons                          
+    NPs = []; NR1s = []; NR2s = []; NR3s = []; NR4s = []                                # Total fertiliser lists in plant crop and the 4 ratoons
+    IrPs = []; IrR1s = []; IrR2s = []; IrR3s = []; IrR4s = [];                          # Total irrigation water lists in plant crop and the 4 ratoons
+    fCPs = []; fCR1s = []; fCR2s = []; fCR3s = []; fCR4s = [];                          # Fresh cane yields (t/ha)
+    CPs = []; CR1s = []; CR2s = []; CR3s = []; CR4s = [];                               # CCS (%) 
+    for i in np.arange(1, 22, 1):                                                           # From 1889 to 2014 there are 21 cycles of 6 years
+        # Plant crop
+        Plant_Year = 1889 + (i-1)*6
+        ndays = len(dfI.loc[Plant_Year, :])                                                 # Number of days in a plant crop year
+        if ndays > 365:                                                                     # A bissextile year
+            P_Start = 120
+        else:
+            P_Start = 119
+        RaP = dfI.loc[Plant_Year:Plant_Year + 1, 'Rain'].iloc[P_Start:P_Start + 450].sum()             # Total rainfall for 450 days of the plant crop
+        NP = dfI.loc[Plant_Year:Plant_Year + 1, 'Fertiliser'].iloc[P_Start:P_Start + 450].sum()        # Total fertiliser for 450 days of the plant crop
+        IrP = dfI.loc[Plant_Year:Plant_Year + 1, 'Irrigation'].iloc[P_Start:P_Start + 450].sum()       # Total irrigation water for 450 days of the plant crop
+        fCP = dfI.loc[Plant_Year:Plant_Year + 1, 'Canefw'].iloc[P_Start + 449]                         # Fresh cane yield at harvest
+        CP = dfI.loc[Plant_Year:Plant_Year + 1, 'CCS'].iloc[P_Start + 449]                             # CCS at harvest
+        #
+        RaPs.append(RaP)
+        NPs.append(NP)
+        IrPs.append(IrP)
+        fCPs.append(fCP)
+        CPs.append(CP)
+        #
+        # Ratoon 1
+        R1_Start = P_Start + 450 - ndays
+        RaR1 = dfI.loc[Plant_Year + 1:Plant_Year + 2, 'Rain'].iloc[R1_Start:R1_Start+390].sum()        # Total rainfall for 390 days of the ratoon 1 crop
+        NR1 = dfI.loc[Plant_Year + 1:Plant_Year + 2, 'Fertiliser'].iloc[R1_Start:R1_Start+390].sum()   # Total fertiliser for 390 days of the ratoon 1 crop
+        IrR1 = dfI.loc[Plant_Year + 1:Plant_Year + 2, 'Irrigation'].iloc[R1_Start:R1_Start+390].sum()  # Total irrigation water for 390 days of the ratoon 1 crop
+        fCR1 = dfI.loc[Plant_Year + 1:Plant_Year + 2, 'Canefw'].iloc[R1_Start+389]                     # Fresh cane yield at harvest
+        CR1 = dfI.loc[Plant_Year + 1:Plant_Year + 2, 'CCS'].iloc[R1_Start+389]                         # CCS at harvest
+        #
+        RaR1s.append(RaR1)
+        NR1s.append(NR1)
+        IrR1s.append(IrR1)
+        fCR1s.append(fCR1)
+        CR1s.append(CR1)
+        #
+        # Ratoon 2
+        R2_Start  = R1_Start + 390 - len(dfI.loc[Plant_Year + 1, :]) 
+        RaR2 = dfI.loc[Plant_Year + 2:Plant_Year + 3, 'Rain'].iloc[R2_Start:R2_Start+390].sum()        # Total rainfall for 390 days of the ratoon 2 crop
+        NR2 = dfI.loc[Plant_Year + 2:Plant_Year + 3, 'Fertiliser'].iloc[R2_Start:R2_Start+390].sum()   # Total fertiliser for 390 days of the ratoon 2 crop
+        IrR2 = dfI.loc[Plant_Year + 2:Plant_Year + 3, 'Irrigation'].iloc[R2_Start:R2_Start+390].sum()  # Total irrigation water for 390 days of the ratoon 2 crop
+        fCR2 = dfI.loc[Plant_Year + 2:Plant_Year + 3, 'Canefw'].iloc[R2_Start+389]                     # Fresh cane yield at harvest
+        CR2 = dfI.loc[Plant_Year + 2:Plant_Year + 3, 'CCS'].iloc[R2_Start+389]                         # CCS at harvest
+        #
+        RaR2s.append(RaR2)
+        NR2s.append(NR2)
+        IrR2s.append(IrR2)
+        fCR2s.append(fCR2)
+        CR2s.append(CR2)
+        #
+        # Ratoon 3
+        R3_Start  = R2_Start + 390 - len(dfI.loc[Plant_Year + 2, :]) 
+        RaR3 = dfI.loc[Plant_Year + 3:Plant_Year + 4, 'Rain'].iloc[R3_Start:R3_Start+390].sum()        # Total rainfall for 390 days of the ratoon 3 crop
+        NR3 = dfI.loc[Plant_Year + 3:Plant_Year + 4, 'Fertiliser'].iloc[R3_Start:R3_Start+390].sum()   # Total fertiliser for 390 days of the ratoon 3 crop
+        IrR3 = dfI.loc[Plant_Year + 3:Plant_Year + 4, 'Irrigation'].iloc[R3_Start:R3_Start+390].sum()  # Total irrigation water for 390 days of the ratoon 3 crop
+        fCR3 = dfI.loc[Plant_Year + 3:Plant_Year + 4, 'Canefw'].iloc[R3_Start+389]                     # Fresh cane yield at harvest
+        CR3 = dfI.loc[Plant_Year + 3:Plant_Year + 4, 'CCS'].iloc[R3_Start+389]                         # CCS at harvest
+        #
+        RaR3s.append(RaR3)
+        NR3s.append(NR3)
+        IrR3s.append(IrR3)
+        fCR3s.append(fCR3)
+        CR3s.append(CR3)
+        #
+        # Ratoon 4
+        R4_Start  = R3_Start + 390 - len(dfI.loc[Plant_Year + 3, :]) 
+        RaR4 = dfI.loc[Plant_Year + 4:Plant_Year + 5, 'Rain'].iloc[R4_Start:R4_Start+390].sum()        # Total rainfall for 390 days of the ratoon 4 crop
+        NR4 = dfI.loc[Plant_Year + 4:Plant_Year + 5, 'Fertiliser'].iloc[R4_Start:R4_Start+390].sum()   # Total fertiliser for 390 days of the ratoon 4 crop
+        IrR4 = dfI.loc[Plant_Year + 4:Plant_Year + 5, 'Irrigation'].iloc[R4_Start:R4_Start+390].sum()  # Total irrigation water for 390 days of the ratoon 4 crop
+        fCR4 = dfI.loc[Plant_Year + 4:Plant_Year + 5, 'Canefw'].iloc[R4_Start+389]                     # Fresh cane yield at harvest
+        CR4 = dfI.loc[Plant_Year + 4:Plant_Year + 5, 'CCS'].iloc[R4_Start+389]                         # CCS at harvest
+        #
+        RaR4s.append(RaR4)
+        NR4s.append(NR4)
+        IrR4s.append(IrR4)
+        fCR4s.append(fCR4)
+        CR4s.append(CR4)
+    # Rainfall
+    dfRaPs[num2str(a)+'mm'] = RaPs
+    dfRaR1s[num2str(a)+'mm'] = RaR1s
+    dfRaR2s[num2str(a)+'mm'] = RaR2s
+    dfRaR3s[num2str(a)+'mm'] = RaR3s
+    dfRaR4s[num2str(a)+'mm'] = RaR4s
+    # Fertiliser
+    dfNPs[num2str(a)+'mm'] = NPs
+    dfNR1s[num2str(a)+'mm'] = NR1s
+    dfNR2s[num2str(a)+'mm'] = NR2s
+    dfNR3s[num2str(a)+'mm'] = NR3s
+    dfNR4s[num2str(a)+'mm'] = NR4s
+    # Irrigation water
+    dfIrPs[num2str(a)+'mm'] = IrPs
+    dfIrR1s[num2str(a)+'mm'] = IrR1s
+    dfIrR2s[num2str(a)+'mm'] = IrR2s
+    dfIrR3s[num2str(a)+'mm'] = IrR3s
+    dfIrR4s[num2str(a)+'mm'] = IrR4s
+    # Fresh cane yield
+    dfFCPs[num2str(a)+'mm'] = fCPs
+    dfFCR1s[num2str(a)+'mm'] = fCR1s
+    dfFCR2s[num2str(a)+'mm'] = fCR2s
+    dfFCR3s[num2str(a)+'mm'] = fCR3s
+    dfFCR4s[num2str(a)+'mm'] = fCR4s
+    # CCS
+    dfCPs[num2str(a)+'mm'] = CPs
+    dfCR1s[num2str(a)+'mm'] = CR1s
+    dfCR2s[num2str(a)+'mm'] = CR2s
+    dfCR3s[num2str(a)+'mm'] = CR3s
+    dfCR4s[num2str(a)+'mm'] = CR4s
+```
