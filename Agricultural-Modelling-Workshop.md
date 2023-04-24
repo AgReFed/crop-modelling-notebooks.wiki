@@ -583,3 +583,64 @@ fig.subplots_adjust(hspace=0.2)
 #print('The optimal sowing date at Dubbo in wet years is:', sd.iloc[GM_UYs.idxmax()])
 #print()
 ```
+## Sowing with seasonal climate forecasts
+Quantifying the economic values of seasonal climate forecasting (of seasonal precipitation terciles) at the site
+```python
+Vf_W = []                         # Value of the wet forecast
+Vf_N = []                         # Value of the normal forecast
+Vf_D = []                         # Value of the dry forecast
+#
+OptSow_W = []                     # Optimal sowing date with a wet forecast
+OptSow_N = []                     # Optimal sowing date with a normal forecast
+OptSow_D = []                     # Optimal sowing date with a dry forecast
+for q in np.arange(1/3, 1, 0.01):
+    # Wet forecast
+    GMfw = q*GM_UYs + (1-q)*GM_NYs/2 + (1-q)*GM_LYs/2        # Expected gross margin with the wet forecast 
+    Vfw = GMfw.max() - GMfw.iloc[GMs.idxmax()]
+    Vf_W.append(Vfw)
+    #OptSow_W.append(sd.iloc[GMfw.idxmax()])                 # We cannot use this because later plot won't understand order in the date strings
+    OptSow_W.append(GMfw.idxmax()+91)
+    # Normal forecast
+    GMfn = (1-q)*GM_UYs/2 + q*GM_NYs + (1-q)*GM_LYs/2        # Expected gross margin with the normal forecast 
+    Vfn = GMfn.max() - GMfn.iloc[GMs.idxmax()]
+    Vf_N.append(Vfn)
+    #OptSow_N.append(sd.iloc[GMfn.idxmax()])
+    OptSow_N.append(GMfn.idxmax()+91)
+    # Dry forecast
+    GMfd = (1-q)*GM_UYs/2 + (1-q)*GM_NYs/2 + q*GM_LYs        # Expected gross margin with the dry forecast 
+    Vfd = GMfd.max() - GMfd.iloc[GMs.idxmax()]
+    Vf_D.append(Vfd)
+    #OptSow_D.append(sd.iloc[GMfd.idxmax()])
+    OptSow_D.append(GMfd.idxmax()+91)
+```
+Visualisation of optimal sowing date using seasonal forecast and forecast values
+```python
+# Plotting forecast values
+fig, axs = plt.subplots(2,1)
+fig.set_size_inches(8, 10)
+q = np.arange(1/3, 1, 0.01)
+axs[0].plot(q, Vf_W, c = 'g', linewidth=1.5)            # Wet years
+axs[0].plot(q, Vf_N, c = 'k', linewidth=1.5)            # Normal years
+axs[0].plot(q, Vf_D, c = 'r', linewidth=1.5)            # Dry years
+axs[0].set_title("Dubbo (NSW NE/QLD SE)", fontsize=11)
+axs[0].legend(['Wet forecast', 'Normal forecast', 'Dry forecast'], fontsize=11)
+axs[0].tick_params(axis = 'x', labelrotation = 45, labelsize = 11)
+axs[0].tick_params(axis = 'y', labelsize = 11)
+axs[0].set_ylabel('Forecast value (AUD/ha)', fontsize=11)
+axs[0].set_xlabel('Forecast quality', fontsize=11)
+axs[0].grid(True)
+#
+# Plotting optimal sowing date
+axs[1].plot(q, OptSow_W, '--o', c = 'g', linewidth=1.5)                  # Wet years
+#axs[1].plot(q, OptSow_N, '--o', c = 'tab:blue', linewidth=2)            # Normal years
+axs[1].plot(q, OptSow_N, '--o', c = 'k', linewidth=1.5)                  # Normal years
+axs[1].plot(q, OptSow_D, '--o', c = 'r', linewidth=1.5)                  # Dry years
+axs[1].set_yticks(np.arange(130, 161, 5))
+axs[1].set_yticklabels(sd.loc[np.arange(130, 161, 5)])
+axs[1].tick_params(axis = 'x', labelrotation = 45, labelsize = 11)
+axs[1].tick_params(axis = 'y', labelsize = 11)
+axs[1].set_ylabel('Optimal sowing date', fontsize=11)
+axs[1].set_xlabel('Forecast quality', fontsize=11)
+axs[1].grid(True)
+#fig.savefig('ForecastValues.tiff')
+```
