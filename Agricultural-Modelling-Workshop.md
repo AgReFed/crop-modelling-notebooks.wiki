@@ -7,12 +7,11 @@ If you are familiar with Python this workshop is straightforward for you. Howeve
 
 [AgReFed Python Environment](https://jupyterhub.rc.nectar.org.au/hub/login?next=%2Fhub%2F)
 
-# Setting up Python environment
+# Pre-Workshop Setup 
 
-## Jupyter Hub
+## Jupyter Hub Python environment
 We will be using an online "Jupyter Hub" python environment for the workshop. This environment contains all the required libraries and packages pre-configured to run the developed "notebooks" or your own notebooks on-demand with a "Jupyter Lab" ide. 
 
-### Instructions
 Navigate your browser to https://jupyterhub.rc.nectar.org.au/ 
 
 Click the _Sign in with AAF_ button.  
@@ -30,6 +29,8 @@ You should now be in a "Jupyter Lab" interface. Select the _Notebook>Python3(ipy
 ![JuputerLab](https://user-images.githubusercontent.com/47757097/233523940-c6fb2c03-9277-4667-a49b-cb0bb49ce6e3.JPG)
 
 You are now ready to try the Ag Modelling notebooks!
+
+## SILO account
 
 
 # Notebook 1: Optimising sowing date
