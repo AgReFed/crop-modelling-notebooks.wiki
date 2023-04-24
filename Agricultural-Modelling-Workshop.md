@@ -536,3 +536,4 @@ fig.subplots_adjust(hspace=0.2)
 #print('The optimal sowing date at Dubbo in wet years is:', sd.iloc[UYs.idxmax()])
 #print()
 ```
+![ExpectedYield](https://user-images.githubusercontent.com/47757097/233919368-471c5000-a1d9-4c44-adbb-0b92e3f21213.JPG)
