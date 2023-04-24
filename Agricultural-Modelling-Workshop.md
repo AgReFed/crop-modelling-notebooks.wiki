@@ -644,3 +644,4 @@ axs[1].set_xlabel('Forecast quality', fontsize=11)
 axs[1].grid(True)
 #fig.savefig('ForecastValues.tiff')
 ```
+![ForecastValues](https://user-images.githubusercontent.com/47757097/233922552-018bacce-0e94-4f62-b5ad-2233151d1b0b.JPG)
