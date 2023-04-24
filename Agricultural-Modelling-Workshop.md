@@ -278,7 +278,7 @@ my_map.save('planting_map.html')
 * **Products used:** GRDC + CSIRO + UniSQ + UQ's calibrated wheat yield simulation database with frost and heat impacts ([An-Vo _et al._ 2018, Ecological Economics](https://www.sciencedirect.com/science/article/pii/S0921800916314203)). We also used the ENSO phases forecasting system including uncertainty parameterisation developed in [An-Vo _et al._ (2019), European Journal of Agronomy](https://www.sciencedirect.com/science/article/pii/S1161030118301990).  
 
 ## Background
-While farmers' sowing opportunities of winter wheat depend on rainfall at sowing period, soil moisture and local conditions, crop development after sowing also depends on the un-foreseen seasonal climate condition. There is thus a potential benefit of using skilful seasonal climate forecasting for supporting sowing decision across the Australian wheatbelt. However, seasonal climate forecasts are always imperfect involving associated uncertainty, posing challenges for communication, use, and uptake on farm. Parameterisation schemes were developed in [An-Vo _et al._ (2019)](https://www.sciencedirect.com/science/article/pii/S1161030118301990) and [An-Vo _et al._ (2021)](https://www.sciencedirect.com/science/article/pii/S2405880721000224), allowing accounting forecast uncertainty in forecast use model development and thus the use of imperfect forecasts in decision making. For example, parameterisation for the seasonal forecasting systems of seasonal precipitation tercile is given by
+While farmers' sowing opportunities of winter wheat depend on rainfall at sowing period, soil moisture and local conditions, crop development after sowing also depends on the un-foreseen seasonal climate condition. There is thus a potential benefit of using skilful seasonal climate forecasting for supporting sowing decision across the Australian wheatbelt. However, seasonal climate forecasts are always imperfect involving associated uncertainty, posing challenges for communication, use, and uptake on farm. Parameterisation schemes were developed in [An-Vo _et al._ (2019)](https://www.sciencedirect.com/science/article/pii/S1161030118301990) and [An-Vo _et al._ (2021)](https://www.sciencedirect.com/science/article/pii/S2405880721000224), allowing accounting forecast uncertainty in forecast use model development and thus the use of imperfect forecasts in decision making. For example, parameterisation for the seasonal forecasting systems of seasonal precipitation tercile is given in Table 1.
 
 Table 1: Parameterisation of forecast systems with predictors and outcomes of seasonal precipitation terciles in terms of forecast quality $q_1$, $q_2$ and $q_3$
 |Forecast\Outcome  | Wet  | Normal  | Dry  |
@@ -287,9 +287,12 @@ Table 1: Parameterisation of forecast systems with predictors and outcomes of se
 |Normal | $1-q_2 \over 2$    | $q_2$  | $1-q_2 \over 2$|
 |Dry    | $1-q_3 \over 2$    | $1-q_3 \over 2$  | $q_3$ |      
 
+Agricultural researchers might want to know the sowing date of winter wheat that achieves the best profit (gross margin) if the coming seasonal conditions are wet, normal or dry. We are developing an application (Figure 2) supporting this.
+
+![SowForcast](https://user-images.githubusercontent.com/47757097/233876859-c72c4ad6-e382-49a8-9b7f-af9955de6e28.JPG)
 
 ## Description
-Agricultural researchers might want to know the sowing date of winter wheat that achieves the best profit (gross margin) We are developing an application
+
 We can learn:
 * How to use API to access a datasource (e.g. SILO) by its url.
 * How to use masks to identify different climatic conditions.
