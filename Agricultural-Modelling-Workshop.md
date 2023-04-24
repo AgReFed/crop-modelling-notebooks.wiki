@@ -361,3 +361,20 @@ ax.add_feature(state_feature,
 dfG.plot(ax = ax, color = 'b', markersize=80, zorder=2)
 fig.set_size_inches(12,8)
 ```
+## Wheat yield database
+Loading the simulated wheat yield database with frost and heat impacts
+```python
+frost_yield = r'fiFrostImpactYearly_n.csv'
+dfY = pd.read_csv(frost_yield, index_col = 'sites')
+dfY
+```
+## Working with data at a site
+```python
+# Extract wheat yield data for a site  
+dfY_Dubbo = dfY.loc[dfS.loc[7, "Weather Station"], :]          # At Dubbo
+# Extract wheat yield data for current genotype at the site
+dfY0_Dubbo = dfY_Dubbo[dfY_Dubbo['post_head'] == '0']
+# Extract wheat yield data with no extra nitrogen added
+dfY0_n0_Dubbo = dfY0_Dubbo[dfY0_Dubbo['nitrogen'] == 0]
+dfY0_n0_Dubbo.head(91)
+```
