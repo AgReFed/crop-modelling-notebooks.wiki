@@ -378,3 +378,35 @@ dfY0_Dubbo = dfY_Dubbo[dfY_Dubbo['post_head'] == '0']
 dfY0_n0_Dubbo = dfY0_Dubbo[dfY0_Dubbo['nitrogen'] == 0]
 dfY0_n0_Dubbo.head(91)
 ```
+Setting years as the row index
+```python
+dfY_Site = dfY0_n0_Dubbo.set_index('Year')
+dfY_Site.head(92)
+```
+Constructing a dataframe of yields and current nitrogen across the sowing window for all simulated years
+```python
+dfYield = pd.DataFrame({})
+dfN = pd.DataFrame({})
+for i in np.arange(1957, 2014, 1):
+    dfYield[i] = dfY_Site.loc[i, 'yield'].array                                                             # Yields
+    dfN[i] = (dfY_Site.loc[i, 'nsowing'] + dfY_Site.loc[i, 'n30'] + dfY_Site.loc[i, 'n37']).array           # Nitrogen
+dfYield    
+```
+Using API for SILO station data to get historical climate data for the studied site
+```python
+api_url = 'https://www.longpaddock.qld.gov.au/cgi-bin/silo'
+params = {
+    'format': 'csv',
+    'station': '65012',
+    'start': '19570101',
+    'finish': '20131231',
+    'username': 'your registered email',
+    'comment': 'R'
+}    
+url = api_url + '/PatchedPointDataset.php?' + urllib.parse.urlencode(params)
+with urllib.request.urlopen(url) as remote:
+    data = remote.read()
+datafile = io.StringIO(data.decode())       # Instantiate the file-like object
+dfC = pd.read_csv(datafile)
+dfC
+```
