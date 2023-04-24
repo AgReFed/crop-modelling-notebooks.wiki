@@ -30,7 +30,8 @@ You should now be in a "Jupyter Lab" interface. Select the _Notebook>Python3(ipy
 
 You are now ready to try the Ag Modelling notebooks!
 
-## SILO account
+## SILO data
+You must provide a valid email address when requesting point datasets via SILO website or API. 
 
 
 # Notebook 1: Optimising sowing date
