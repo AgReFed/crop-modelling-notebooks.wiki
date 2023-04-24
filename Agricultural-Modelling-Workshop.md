@@ -299,3 +299,30 @@ We can learn:
 * How to use API to access a data source (e.g. SILO) by its _url_.
 * How to use masks to identify different climatic conditions.
 * How to use bracket loop for grouping a list of text objects in _yticklabels_.
+
+## Getting started
+Loading modules and packages
+```python
+import geopandas as gpd
+import matplotlib
+import matplotlib.pyplot as plt
+#import plotly.express as px
+import pandas as pd
+#import json
+import cartopy.crs as ccrs
+import cartopy.feature as cfeature
+from cartopy.feature import ShapelyFeature
+from cartopy.io.shapereader import Reader
+import numpy as np
+import netCDF4
+from netCDF4 import num2date, date2num, date2index  # To deal with time variables
+from scipy import signal
+import math
+from mpl_toolkits.basemap import Basemap
+from mpl_toolkits.axes_grid1 import make_axes_locatable
+import mapclassify as mc
+from datetime import datetime
+import urllib.request                               # To work with SILO url
+import urllib.parse                                 # To work with SILO url
+import io                                           # To instantiate the file-like object of data in byte type with API access     
+```
