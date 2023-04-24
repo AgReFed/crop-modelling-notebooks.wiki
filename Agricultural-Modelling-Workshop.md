@@ -35,7 +35,7 @@ You are now ready to try the Ag Modelling notebooks!
 # Notebook 1: Optimising sowing date
 
 * **Compatibility:** We use _matplotlib.pyplot.subplots_ with cartopy projection for mapping. The attribute _.set_extent_ doesn't work here so we use the attributes _.set_xlim_ and _.set_ylim_ instead.
-* **Products used:** GRDC + CSIRO + UniSQ + UQ's calibrated wheat yield simulation database with frost and heat impacts ([An-Vo et al. 2018, Ecological Economics](https://www.sciencedirect.com/science/article/pii/S0921800916314203)). This dataset is stored in the file "fiFrostImpactYearly_n.csv". We also need information of the studied sites being stored in "station.csv" as well as the shape file for Australia state boundaries "STE_2021_AUST_GDA2020.shp" and "STE_2021_AUST_GDA2020.shx".  
+* **Products used:** GRDC + CSIRO + UniSQ + UQ's calibrated wheat yield simulation database with frost and heat impacts ([An-Vo _et al._ 2018, Ecological Economics](https://www.sciencedirect.com/science/article/pii/S0921800916314203)). This dataset is stored in the file _fiFrostImpactYearly_n.csv_. We also need information of the studied sites being stored in _station.csv_ as well as the shape file for Australia state boundaries _STE_2021_AUST_GDA2020.shp_ and _STE_2021_AUST_GDA2020.shx_.  
 
 ## Background
 Wheat is the main winter crop sown along the coast or close to the coast from the East to the West of Australia (wheatbelt).
