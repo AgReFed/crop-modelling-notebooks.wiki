@@ -326,3 +326,12 @@ import urllib.request                               # To work with SILO url
 import urllib.parse                                 # To work with SILO url
 import io                                           # To instantiate the file-like object of data in byte type with API access     
 ```
+
+## Formulating the application
+Loading the required data other than wheat yield data: 
+
+Loading the sites' information
+```python
+stations = r'stations.csv'                                                # Data regarding information for studied sites
+dfS = pd.read_csv(stations, sep = r'\s*,\s*', engine = 'python') 
+```
