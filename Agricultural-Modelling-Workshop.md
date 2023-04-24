@@ -31,7 +31,7 @@ You should now be in a "Jupyter Lab" interface. Select the _Notebook>Python3(ipy
 You are now ready to try the Ag Modelling notebooks!
 
 ## SILO data
-You must provide a valid email address when requesting point datasets via SILO website or API. 
+You must provide a valid email address when requesting point datasets via SILO [website](https://www.longpaddock.qld.gov.au/silo/point-data/) or [API](https://www.longpaddock.qld.gov.au/silo/api-documentation/). 
 
 
 # Notebook 1: Optimising sowing date
