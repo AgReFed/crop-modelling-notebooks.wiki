@@ -280,6 +280,7 @@ my_map.save('planting_map.html')
 ## Background
 While farmers' sowing opportunities of winter wheat depend on rainfall at sowing period, soil moisture and local conditions, crop development after sowing also depends on the un-foreseen seasonal climate condition. There is thus a potential benefit of using skilful seasonal climate forecasting for supporting sowing decision across the Australian wheatbelt. However, seasonal climate forecasts are always imperfect involving associated uncertainty, posing challenges for communication, use, and uptake on farm. Parameterisation schemes were developed in [An-Vo _et al._ (2019)](https://www.sciencedirect.com/science/article/pii/S1161030118301990) and [An-Vo _et al._ (2021)](https://www.sciencedirect.com/science/article/pii/S2405880721000224), allowing accounting forecast uncertainty in forecast use model development and thus the use of imperfect forecasts in decision making. For example, parameterisation for the seasonal forecasting systems of seasonal precipitation tercile is given by
 
+Table 1: Parameterisation of forecast systems with predictors and outcomes of seasonal precipitation terciles in terms of forecast quality $q_1$, $q_2$ and $q_3$
 |Forecast\Outcome  | Wet  | Normal  | Dry  |
 |----   |-----   |----    |----- |           
 |Wet    | $q_1$  | $1-q_1 \over 2$ | $1-q_1 \over 2$ |   
