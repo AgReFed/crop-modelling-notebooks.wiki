@@ -340,3 +340,26 @@ Using _geopandas_ to convert _long_ and _lat_ to points
 dfG = gpd.GeoDataFrame(dfS, geometry = gpd.points_from_xy(
 dfS.Longitude, dfS.Latitude))
 ```
+Loading shapfile for Australian states
+```python
+states_path = 'STE_2021_AUST_GDA2020.shp'                                 # Shapefile for Australia states
+state_feature = ShapelyFeature(Reader(states_path).geometries(),          # Get the state features for later mapping
+                               crs=ccrs.PlateCarree(), 
+                               edgecolor = 'black')
+shapefile = gpd.read_file(states_path)
+```
+Mapping the studied sites
+```python
+fig, ax = plt.subplots(1,1, subplot_kw=dict(projection=ccrs.PlateCarree()))
+#ax.set_extent([112.5, 154, -37, -22])    # The attribute ".set_exent" does not work here
+ax.set_xlim([112.5, 154])
+ax.set_ylim([-39, -22])
+ax.coastlines(color='black', linewidth=1, resolution='50m')
+ax.set_title('Studied sites across the Australian wheatbelt')
+ax.set_axis_off()
+ax.add_feature(state_feature, 
+                     facecolor="floralwhite", 
+                     zorder=1)
+dfG.plot(ax = ax, color = 'b', markersize=80, zorder=2)
+fig.set_size_inches(12,8)
+```
