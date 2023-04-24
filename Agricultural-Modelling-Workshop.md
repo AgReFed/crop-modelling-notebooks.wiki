@@ -484,3 +484,56 @@ GM_NYs = pd.Series(GM_NYs)
 GM_UYs = pd.Series(GM_UYs)
 GMs
 ```
+Creating a series of sowing days for visualisation
+```python
+sd = pd.date_range('2011-04-01', periods= 91, freq='D')
+sd = pd.Series(sd, index = np.arange(91,182,1))
+sd = sd.dt.strftime('%m-%d') 
+sd.head(30)
+```
+Visualisation of the optimal sowing date based on crop yield
+```python
+fig, axs = plt.subplots(2,1)
+fig.set_size_inches(8, 10)
+# All years
+axs[0].plot(sd, Ys, c = 'b', linewidth=1.5)
+axs[0].plot(sd.iloc[Ys.idxmax()], Ys.max(), 'o', c = 'b', markersize=10)     # Marking the optimal sowing date, 
+axs[0].legend(['Expected yield in all years', 'Max yield in all years'], fontsize=11)
+axs[0].set_title("Dubbo (NSW NE/QLD SE)", fontsize=11)
+axs[0].set_ylim(0, 4000)
+axs[0].set_xlim(sd.loc[91], sd.loc[181])
+axs[0].set_xticks(sd.loc[np.arange(91, 182, 5)])
+axs[0].tick_params(axis = 'x', labelrotation = 45, labelsize = 10)
+axs[0].tick_params(axis = 'y', labelsize = 10)
+axs[0].set_ylabel('Expected wheat yield (kg/ha)', fontsize=11)
+# Dry years
+axs[1].plot(sd, LYs, c = 'r', linewidth=1.5)
+axs[1].plot(sd.iloc[LYs.idxmax()], LYs.max(), 'o', c = 'r', markersize=10)     # Marking the optimal sowing date, 
+# Normal years
+axs[1].plot(sd, NYs, c = 'tab:blue', linewidth=1.5)
+axs[1].plot(sd.iloc[NYs.idxmax()], NYs.max(), 'o', c = 'tab:blue', markersize=10)     # Marking the optimal sowing date, 
+# Wet years
+axs[1].plot(sd, UYs, c = 'g', linewidth=1.5)
+axs[1].plot(sd.iloc[UYs.idxmax()], UYs.max(), 'o', c = 'g', markersize=10)     # Marking the optimal sowing date, 
+axs[1].legend(['Expected yield in dry years', 'Max yield in dry years',
+           'Expected yield in normal years', 'Max yield in normal years',
+           'Expected yield in wet years', 'Max yield in wet years'], fontsize=11)
+axs[1].tick_params(axis = 'x', labelrotation = 45, labelsize = 10)
+axs[1].tick_params(axis = 'y', labelsize = 10)
+axs[1].set_ylabel('Expected wheat yield (kg/ha)', fontsize=11)
+axs[1].set_ylim(0, 4000)
+axs[1].set_xlim(sd.loc[91], sd.loc[181])
+axs[1].set_xticks(sd.loc[np.arange(91, 182, 5)])
+axs[1].set_xlabel('Sowing date', fontsize=11)
+#axs[1].set_title("Dubbo (NSW NE/QLD SE)", fontsize=14)
+fig.subplots_adjust(hspace=0.2)
+print('The optimal sowing date at Dubbo in all years is:', sd.iloc[Ys.idxmax()])
+print()
+print('The optimal sowing date at Dubbo in dry years is:', sd.iloc[LYs.idxmax()])
+print()
+print('The optimal sowing date at Dubbo in normal years is:', sd.iloc[NYs.idxmax()])
+print()
+print('The optimal sowing date at Dubbo in wet years is:', sd.iloc[UYs.idxmax()])
+print()
+fig.savefig('OptSow_Dubbo_Yield.tiff')
+```
