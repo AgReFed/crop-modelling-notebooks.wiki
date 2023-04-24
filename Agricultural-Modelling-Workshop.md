@@ -402,7 +402,7 @@ params = {
     'station': '65012',
     'start': '19570101',
     'finish': '20131231',
-    'username': 'your registered email',
+    'username': 'your valid email',
     'comment': 'R'
 }    
 url = api_url + '/PatchedPointDataset.php?' + urllib.parse.urlencode(params)
