@@ -433,3 +433,54 @@ for i in np.arange(1957, 2014, 1):
     SR[i] = seasonal_Rain
 SR
 ```
+Constructing expected yields and gross margins in all years and in the three climatic conditions across the sowing window
+```python
+Ys = []        # Yields in all years
+LYs = []       # Yields in dry years
+NYs = []       # Yields in normal years
+UYs = []       # Yields in wet years
+#
+GMs = []       # Gross margin in all years
+GM_LYs = []    # Gross margin in dry years
+GM_NYs = []    # Gross margin in normal years
+GM_UYs = []    # Gross margin in wet years
+for i, _ in SR.iterrows():
+    Y = dfYield.loc[i,:].mean()
+    GM = (dfYield.loc[i,:]*0.001*238-216.4 - dfN.loc[i,:]*564/460).mean()                        # For gross margin estimation, please refer to An-Vo et al. (2018)
+    #
+    LQ = np.quantile(SR.loc[i,:].array, 1/3)          # Bottom tercile
+    UQ = np.quantile(SR.loc[i,:].array, 2/3)          # Top tercile
+    #
+    mask_L = SR.loc[i,:].lt(LQ)                       # Mask for low yields
+    mask_U = SR.loc[i,:].gt(UQ)                       # Mask for high yields
+    mask_N = SR.loc[i,:].ge(LQ) & SR.loc[i,:].le(UQ)  # Mask for normal yields
+    #
+    LY = dfYield.loc[i, mask_L].mean()                # Expected yield in dry years
+    UY = dfYield.loc[i, mask_U].mean()                # Expected yield in wet years
+    NY = dfYield.loc[i, mask_N].mean()                # Expected yield in normal years
+    #
+    GM_LY = (dfYield.loc[i, mask_L]*0.001*238-216.4 - dfN.loc[i, mask_L]*564/460).mean()
+    GM_UY = (dfYield.loc[i, mask_U]*0.001*238-216.4 - dfN.loc[i, mask_U]*564/460).mean()
+    GM_NY = (dfYield.loc[i, mask_N]*0.001*238-216.4 - dfN.loc[i, mask_N]*564/460).mean()
+    #
+    Ys.append(Y)
+    LYs.append(LY)
+    NYs.append(NY)
+    UYs.append(UY)
+    #
+    GMs.append(GM)
+    GM_LYs.append(GM_LY)
+    GM_NYs.append(GM_NY)
+    GM_UYs.append(GM_UY)
+#
+Ys = pd.Series(Ys)
+LYs = pd.Series(LYs)
+NYs = pd.Series(NYs)
+UYs = pd.Series(UYs)
+#
+GMs = pd.Series(GMs)
+GM_LYs = pd.Series(GM_LYs)
+GM_NYs = pd.Series(GM_NYs)
+GM_UYs = pd.Series(GM_UYs)
+GMs
+```
