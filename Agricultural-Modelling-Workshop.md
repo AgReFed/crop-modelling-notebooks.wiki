@@ -335,3 +335,8 @@ Loading the sites' information
 stations = r'stations.csv'                                                # Data regarding information for studied sites
 dfS = pd.read_csv(stations, sep = r'\s*,\s*', engine = 'python') 
 ```
+Using _geopandas_ to convert _long_ and _lat_ to points
+```python
+dfG = gpd.GeoDataFrame(dfS, geometry = gpd.points_from_xy(
+dfS.Longitude, dfS.Latitude))
+```
