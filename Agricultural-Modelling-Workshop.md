@@ -537,3 +537,49 @@ fig.subplots_adjust(hspace=0.2)
 #print()
 ```
 ![ExpectedYield](https://user-images.githubusercontent.com/47757097/233919368-471c5000-a1d9-4c44-adbb-0b92e3f21213.JPG)
+
+Visualisation of the optimal sowing date based on gross margin
+```python
+fig, axs = plt.subplots(2,1)
+fig.set_size_inches(8, 10)
+# All years
+axs[0].plot(sd, GMs, c = 'b', linewidth=1.5)
+axs[0].plot(sd.iloc[GMs.idxmax()], GMs.max(), 'o', c = 'b', markersize=10)     # Marking the optimal sowing date, 
+axs[0].legend(['Expected gross margin in all years', 'Max gross margin in all years'], fontsize=11)
+axs[0].set_title("Dubbo (NSW NE/QLD SE)", fontsize=11)
+axs[0].set_ylim(-300, 650)
+axs[0].set_xlim(sd.loc[91], sd.loc[181])
+axs[0].set_xticks(sd.loc[np.arange(91, 182, 5)])
+axs[0].tick_params(axis = 'x', labelrotation = 45, labelsize = 10)
+axs[0].tick_params(axis = 'y', labelsize = 10)
+axs[0].set_ylabel('Expected gross margin (AUD/ha)', fontsize=11)
+# Dry years
+axs[1].plot(sd, GM_LYs, c = 'r', linewidth=1.5)
+axs[1].plot(sd.iloc[GM_LYs.idxmax()], GM_LYs.max(), 'o', c = 'r', markersize=10)     # Marking the optimal sowing date, 
+# Normal years
+axs[1].plot(sd, GM_NYs, c = 'tab:blue', linewidth=1.5)
+axs[1].plot(sd.iloc[GM_NYs.idxmax()], GM_NYs.max(), 'o', c = 'tab:blue', markersize=10)     # Marking the optimal sowing date, 
+# Wet years
+axs[1].plot(sd, GM_UYs, c = 'g', linewidth=1.5)
+axs[1].plot(sd.iloc[GM_UYs.idxmax()], GM_UYs.max(), 'o', c = 'g', markersize=10)     # Marking the optimal sowing date, 
+axs[1].legend(['Expected gross margin in dry years', 'Max gross margin in dry years',
+           'Expected gross margin in normal years', 'Max gross margin in normal years',
+           'Expected gross margin in wet years', 'Max gross margin in wet years'], fontsize=11)
+axs[1].tick_params(axis = 'x', labelrotation = 45, labelsize = 10)
+axs[1].tick_params(axis = 'y', labelsize = 10)
+axs[1].set_ylabel('Expected gross margin (AUD/ha)', fontsize=11)
+axs[1].set_ylim(-300, 650)
+axs[1].set_xlim(sd.loc[91], sd.loc[181])
+axs[1].set_xticks(sd.loc[np.arange(91, 182, 5)])
+axs[1].set_xlabel('Sowing date', fontsize=11)
+fig.subplots_adjust(hspace=0.2)
+#fig.savefig('OptSow_Dubbo_GM.tiff')
+#print('The optimal sowing date at Dubbo in all years is:', sd.iloc[GMs.idxmax()])
+#print()
+#print('The optimal sowing date at Dubbo in dry years is:', sd.iloc[GM_LYs.idxmax()])
+#print()
+#print('The optimal sowing date at Dubbo in normal years is:', sd.iloc[GM_NYs.idxmax()])
+#print()
+#print('The optimal sowing date at Dubbo in wet years is:', sd.iloc[GM_UYs.idxmax()])
+#print()
+```
