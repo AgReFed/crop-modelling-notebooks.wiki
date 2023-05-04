@@ -12,3 +12,4 @@ Going through these notebooks in the [workshop](https://github.com/AgReFed/crop-
 * Francis Gacenga
 * Richard Young (support)
 * Chris Davey (support)  
+* Richard Archer (support)
