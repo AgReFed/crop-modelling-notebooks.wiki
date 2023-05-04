@@ -33,6 +33,52 @@ You are now ready to try the Ag Modelling notebooks!
 ## SILO data
 You must provide a valid email address when requesting point datasets via SILO [website](https://www.longpaddock.qld.gov.au/silo/point-data/) or [API](https://www.longpaddock.qld.gov.au/silo/api-documentation/). 
 
+## Crop modelling data
+The frosted wheat yield database is too large to include in the _github_ repository. You thus need to pull down the database file from the AgReFed data cache. This is designed to run from the AgReFed container in the National Jupyterhub Service, if running elsewhere the paths may need to be adjusted.
+
+```python
+import os
+import requests
+```
+
+Base URL to the frosted wheat yield dataset
+```python
+base_url_of_crop_modelling_data = 'https://data.agrefed.org.au/crop_modelling/'
+```
+
+Filename of the Frosted Wheat yield dataset
+```python
+filename_of_crop_modelling_data = 'fiFrostImpactYearly_n.csv.gz'
+```
+
+Path to local storage
+```python
+local_path_to_crop_modelling_data = os.path.join(os.sep, 'home', 'jovyan', 'crop_modelling_data')
+```
+
+Complete filename with path
+```python
+local_filename_crop_modelling_data = os.path.join(local_path_to_crop_modelling_data, filename_of_crop_modelling_data) 
+```
+
+Create the local storage directory
+```python
+if not os.path.exists(local_path_to_crop_modelling_data):
+    os.mkdir(local_path_to_crop_modelling_data)
+```
+
+Download and save data file
+```python
+if not os.path.isfile(local_filename_crop_modelling_data):
+    with requests.get(base_url_of_crop_modelling_data + filename_of_crop_modelling_data, stream=True) as r:
+        r.raise_for_status()
+        with open(local_filename_crop_modelling_data, 'wb') as f:
+            for chunk in r.iter_content(chunk_size=8192):
+                f.write(chunk)
+```
+Now, you can click on the _crop_modelling_data_ folder in your workspace to see the database file needed to work with.
+
+![CropModellingData](https://user-images.githubusercontent.com/47757097/236078748-b9d68776-2f98-4f26-87c9-b04596a8b49a.JPG)
 
 # Notebook 1: Optimising sowing date
 
