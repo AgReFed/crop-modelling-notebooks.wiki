@@ -168,10 +168,11 @@ The map of studied sites should appear:
 ## Wheat yield database
 Loading the simulated wheat yield database with frost and heat impacts
 ```python
-frost_yield = r'fiFrostImpactYearly_n.csv'
-dfY = pd.read_csv(frost_yield, index_col = 'sites')
+dfY = pd.read_csv(local_filename_crop_modelling_data, compression='gzip', index_col = 'sites')
 dfY
 ```
+![LoadedCropData](https://user-images.githubusercontent.com/47757097/236079273-82de4c49-ffb1-48dc-897b-09b8f5f38e9f.JPG)
+
 ## Working with wheat yield data at a site
 Extracting wheat yield data for a site (Carnamah)
 ```python
