@@ -413,8 +413,7 @@ fig.set_size_inches(12,8)
 ## Wheat yield database
 Loading the simulated wheat yield database with frost and heat impacts
 ```python
-frost_yield = r'fiFrostImpactYearly_n.csv'
-dfY = pd.read_csv(frost_yield, index_col = 'sites')
+dfY = pd.read_csv(local_filename_crop_modelling_data, compression='gzip', index_col = 'sites')
 dfY
 ```
 ## Working with data at a site
