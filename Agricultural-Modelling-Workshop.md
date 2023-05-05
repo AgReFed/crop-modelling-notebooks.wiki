@@ -79,7 +79,11 @@ if not os.path.isfile(local_filename_crop_modelling_data):
 Now, you can click on the _crop_modelling_data_ folder in your workspace to see the database file needed to work with.
 
 ![CropModellingData](https://user-images.githubusercontent.com/47757097/236078748-b9d68776-2f98-4f26-87c9-b04596a8b49a.JPG)
-
+## Other data
+We also need other data for running notebooks of today's workshop. Let's use a _git_ command to put it onto our server:
+```python
+!git clone https://github.com/AgReFed/crop-modelling-notebooks.git && cd crop-modelling-notebooks && git checkout data
+```
 # Notebook 1: Optimising sowing date
 
 * **Compatibility:** We use _matplotlib.pyplot.subplots_ with cartopy projection for mapping. The attribute _.set_extent_ doesn't work here so we use the attributes _.set_xlim_ and _.set_ylim_ instead.
