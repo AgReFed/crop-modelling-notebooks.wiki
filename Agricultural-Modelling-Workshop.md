@@ -1048,6 +1048,17 @@ To build agricultural production database, you need to have your own APSIM file 
 
 [APSIM file](https://github.com/AgReFed/crop-modelling-notebooks/blob/main/warwick_wheat.apsimx) 
 
-You also need the climate data file ([Warwick climate]) to run the APSIM file
+You also need the climate data file ([Warwick climate](https://github.com/AgReFed/crop-modelling-notebooks/blob/main/Warwick.met)) to run the APSIM file. Open the APSIM file in your local machine and set up the clock from 1/01/1900 to 31/12/2021.
 
+![APSIMclock](https://github.com/AgReFed/crop-modelling-notebooks/assets/47757097/14d3e926-2ab5-4f84-8bee-137cbde00c4d)
+
+You then click on "Weather" and browse to where you store the climate file.
+
+![APSIMweather](https://github.com/AgReFed/crop-modelling-notebooks/assets/47757097/859d3988-8f71-464b-9cf7-80b5789b3020)
+
+You then right click on "Simulations" => "Run APSIM" to run the APSIM simulation. This will give you a time series of simulated wheat yield at Warwick from 1900 to 2021.
+
+![YieldTimeSeries](https://github.com/AgReFed/crop-modelling-notebooks/assets/47757097/c184a099-4374-4588-a5e0-9f1086ea6cf8)
+
+Importantly, you now have all your simulation data stored in a ".db" file with the same name as the APSIM file. So here we have the  
     
