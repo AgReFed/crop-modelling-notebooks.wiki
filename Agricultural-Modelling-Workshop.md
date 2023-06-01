@@ -1044,6 +1044,10 @@ ax.grid(True)
 ![ExpectedGM](https://user-images.githubusercontent.com/47757097/234026252-aa9a4be8-ec00-4550-81cc-8e6edd593ad1.JPG)
 
 # Building agricultural production database by APSIM
-To build agricultural production database, you need to have your own APSIM file. We provide here an example of an APSIM file for simulating wheat production in Warwick - a town in southeast Queensland, Australia.
+To build agricultural production database, you need to have your own APSIM file and installed APSIM next gen in your local machine. We provide here an example of an APSIM file for simulating wheat production in Warwick - a town in southeast Queensland, Australia.
 
-[APSIM file](https://github.com/AgReFed/crop-modelling-notebooks/blob/main/warwick_wheat.apsimx)     
+[APSIM file](https://github.com/AgReFed/crop-modelling-notebooks/blob/main/warwick_wheat.apsimx) 
+
+You also need the climate data file ([Warwick climate]) to run the APSIM file
+
+    
