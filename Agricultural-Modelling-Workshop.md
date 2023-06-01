@@ -1060,5 +1060,5 @@ You then right click on "Simulations" => "Run APSIM" to run the APSIM simulation
 
 ![YieldTimeSeries](https://github.com/AgReFed/crop-modelling-notebooks/assets/47757097/c184a099-4374-4588-a5e0-9f1086ea6cf8)
 
-Importantly, you now have all your simulation data stored in a ".db" file with the same name as the APSIM file in your local directory. So here we have the [warwick_wheat.db](https://github.com/AgReFed/crop-modelling-notebooks/blob/main/warwick_wheat.db). You then can upload this file to your AgReFed Python environment workspace in ARDC Jupyter Hub for further analysis.   
+Importantly, you now have all your simulation data stored in a ".db" file with the same name as the APSIM file in your local directory. So here we have the [warwick_wheat.db](https://github.com/AgReFed/crop-modelling-notebooks/blob/main/warwick_wheat.db). You then can upload this file to your AgReFed Python environment workspace in the ARDC Jupyter Hub service for further analysis.   
     
