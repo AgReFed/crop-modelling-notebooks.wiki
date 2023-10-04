@@ -12,6 +12,7 @@ Going through these notebooks in the [workshop](https://github.com/AgReFed/crop-
 
 [Using ARDC Nectar VMs, Jupyter Hub and GitHub to Deploy Agricultural Modelling Applications on the AgReFed Platform](https://conference.eresearch.edu.au/using-ardc-nectar-vms-jupyter-hub-and-github-to-deploy-agricultural-modelling-applications-on-the-agrefed-platform/)
 
+[Register for workshop via the eResearch Australasia Conference Portal](https://conference.eresearch.edu.au/home/2023-registration/)
 
 ## Past
 [Introducing the AgReFed Platform at the UniSQ Centre for Applied Climate Sciences](https://www.youtube.com/watch?v=wY4A9YDsjME)
