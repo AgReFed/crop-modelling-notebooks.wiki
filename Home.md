@@ -19,7 +19,7 @@ Going through these notebooks in the [workshop](https://github.com/AgReFed/crop-
 
 # Trainers
 * [Duc-Anh An-Vo](https://staffprofile.usq.edu.au/Profile/Duc-Anh-An-Vo)
-* Francis Gacenga
+* [Francis Gacenga](https://research.usq.edu.au/researcher/80v5y/dr-francis-gacenga)
 * Richard Young (support)
 * Chris Davey (support)  
 * Richard Archer (support)
